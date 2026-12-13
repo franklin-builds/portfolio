@@ -1,0 +1,3539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#16112e" id="themeColorMeta">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>IAM FRANKLIN — Portfolio</title>
+  <meta name="description" content="Official portfolio of Quarshie Franklin Kwami Wisdom — Computer Science & Data Analytics student at Takoradi Technical University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Prevent images from ever overflowing their containers */
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    :root {
+      --scroll: 0;
+      --accent: #111111;
+      --font-display: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(255, 255, 255, 0.65);
+      --card-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
+      --card-hover: 0 24px 48px -10px rgba(0, 0, 0, 0.22), 0 8px 16px rgba(0, 0, 0, 0.10);
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      height: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background: #16112e;
+      font-family: var(--font-body);
+      overflow: hidden;
+      color: #fff;
+    }
+
+    /* MOBILE DYNAMIC VIEWPORT + SAFE AREA */
+    @supports (height: 100dvh) {
+      .stage, #ui-layer { height: 100dvh; }
+    }
+
+    @media (max-width: 640px) {
+      html, body {
+        min-height: 100%;
+        height: 100%;
+        height: 100dvh;
+        background: #16112e;
+      }
+
+      /* iPhone Safari: let the page artwork continue behind the status bar. */
+      .bg-container,
+      .bg-overlay {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+      }
+      #ui-layer, .stage {
+        min-height: 100%;
+        height: 100%;
+        height: 100dvh;
+      }
+      .page {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+    }
+
+    /* CLEAN VECTOR ICON SYSTEM */
+    .icon {
+      width: 15px;
+      height: 15px;
+      display: inline-block;
+      vertical-align: -0.15em;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-sm {
+      width: 13px;
+      height: 13px;
+    }
+
+    .icon-lg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* FULL-BLEED REALISTIC PHOTOGRAPHY BACKGROUND */
+    .bg-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      background: #16112e;
+    }
+
+    .bg-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      filter: brightness(1.08) contrast(1.04) saturate(1.08);
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s ease;
+      transform: scale(1.02);
+    }
+
+    .bg-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* REFINED EDITORIAL VIGNETTE FOR LEGIBILITY */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(9, 9, 11, 0.02) 0%, rgba(9, 9, 11, 0.30) 100%),
+                  linear-gradient(180deg, rgba(9, 9, 11, 0.26) 0%, rgba(9, 9, 11, 0.08) 42%, rgba(9, 9, 11, 0.48) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* LOADER */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-inner {
+      text-align: center;
+      max-width: 360px;
+      padding: 28px;
+    }
+
+    .loader-brand {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #111;
+    }
+
+    .loader-tagline {
+      font-size: 0.75rem;
+      color: #71717a;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin: 8px 0 28px 0;
+      font-weight: 700;
+    }
+
+    .loader-pct-wrap {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #111;
+    }
+
+    .loader-pct-suffix {
+      font-size: 0.5em;
+      color: #71717a;
+    }
+
+    #loader-bar-wrap {
+      width: min(260px, 75vw);
+      height: 4px;
+      background: #f4f4f5;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+
+    #loader-bar {
+      height: 100%;
+      width: 0%;
+      background: #111;
+      transition: width 0.1s ease-out;
+    }
+
+    .loader-caption {
+      font-size: 0.82rem;
+      color: #71717a;
+      font-weight: 600;
+    }
+
+    /* FLOATING MINIMALIST NAVBAR */
+    .navbar {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 20px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      pointer-events: auto !important;
+      width: min(92%, 860px);
+    }
+
+    @media (min-width: 768px) {
+      .navbar {
+        top: 22px;
+        padding: 10px 24px;
+        width: auto;
+      }
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: #111;
+      text-decoration: none;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-brand-dot {
+      width: 9px;
+      height: 9px;
+      background: #111;
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      color: #52525b;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 100px;
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: #111;
+      background: #f4f4f5;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-cta {
+      padding: 8px 18px;
+      background: #111;
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: scale(1.04);
+      background: #000;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    /* HAMBURGER BUTTON */
+    .nav-menu-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      background: #a3a3a3;
+      border: 1px solid rgba(0,0,0,0.04);
+      border-radius: 50%;
+      cursor: pointer;
+      padding: 0;
+      pointer-events: auto !important;
+      transition: background 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .nav-menu-btn:hover,
+    .nav-menu-btn:active {
+      background: #8f8f8f;
+      transform: scale(1.05);
+    }
+
+    .nav-menu-btn span {
+      display: block;
+      width: 24px;
+      height: 3px;
+      background: #ffffff;
+      border-radius: 4px;
+      pointer-events: none;
+      transition: width 0.2s ease;
+    }
+
+    .nav-menu-btn span:nth-child(2) {
+      width: 20px;
+    }
+
+    .nav-menu-btn span:nth-child(3) {
+      width: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-menu-btn {
+        display: none;
+      }
+    }
+
+    /* MOBILE DRAWER & SCRIM */
+    .nav-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      pointer-events: auto;
+    }
+
+    .nav-scrim.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(310px, 86vw);
+      height: 100%;
+      height: 100dvh;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      z-index: 1000;
+      padding: max(24px, env(safe-area-inset-top)) 24px 32px;
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: auto !important;
+      overflow-y: auto;
+    }
+
+    .nav-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .nav-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #f4f4f5;
+      margin-bottom: 18px;
+    }
+
+    .nav-drawer-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #111;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #f4f4f5;
+      color: #18181b;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .nav-drawer-close:hover {
+      background: #e4e4e7;
+    }
+
+    .nav-drawer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-grow: 1;
+    }
+
+    .nav-drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      color: #27272a;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-drawer-link:hover,
+    .nav-drawer-link.is-active {
+      background: #f4f4f5;
+      color: #111;
+      transform: translateX(4px);
+    }
+
+    .nav-drawer-link .link-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      color: #52525b;
+    }
+
+    .drawer-section-label {
+      color: #71717a;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 14px 18px 4px;
+    }
+
+    .nav-drawer-cta {
+      margin-top: 14px;
+      padding: 15px 20px;
+      border-radius: 100px;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    /* RIGHT SIDE SLIDE INDICATORS */
+    .slide-indicator {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 10px;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 100px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 768px) {
+      .slide-indicator {
+        display: none;
+      }
+    }
+
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .dot-btn:hover {
+      background: rgba(255, 255, 255, 0.8);
+      transform: scale(1.2);
+    }
+
+    .dot-btn.is-active {
+      background: #ffffff;
+      height: 28px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.7);
+    }
+
+    .dot-tooltip {
+      position: absolute;
+      right: 26px;
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: #111;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .dot-btn:hover .dot-tooltip {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* UI LAYER & STAGE */
+    #ui-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .stage {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 5%;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: visibility 0s 0.45s, opacity 0.45s ease;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+
+    .page.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.45s ease;
+      z-index: 2;
+    }
+
+    .page-inner {
+      width: 100%;
+      max-width: 1140px;
+      margin: auto auto;
+      padding: 95px 0 calc(112px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (max-width: 640px) {
+      .page-inner {
+        padding: calc(80px + env(safe-area-inset-top, 0px)) 0 calc(72px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* REVEAL ANIMATIONS */
+    .reveal-3d {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .page.is-active .reveal-3d {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .page.is-active .reveal-3d:nth-child(1) { transition-delay: 0.04s; }
+    .page.is-active .reveal-3d:nth-child(2) { transition-delay: 0.09s; }
+    .page.is-active .reveal-3d:nth-child(3) { transition-delay: 0.15s; }
+    .page.is-active .reveal-3d:nth-child(4) { transition-delay: 0.20s; }
+
+    /* ========================================================
+       PAGE 0 (HERO): PHOTOGRAPHY SHOWCASE
+       ======================================================== */
+    .hero-container {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      max-width: 860px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      gap: 40px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 18px;
+      background: rgba(9, 9, 11, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      width: fit-content;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6.5vw, 4.6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      color: #ffffff;
+      text-shadow: 0 3px 25px rgba(0, 0, 0, 0.7);
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.6;
+      margin-bottom: 30px;
+      font-weight: 500;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+      max-width: 720px;
+    }
+
+    /* BUTTONS */
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 26px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #111111;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .btn-primary:hover {
+      background: #f4f4f5;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px);
+    }
+
+    /* =======================================================
+       FULL-WIDTH TECHNOLOGY MARQUEE (IN NORMAL FLOW)
+       ======================================================= */
+    .logo-marquee-section {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      z-index: 1;
+      width: 100vw;
+      min-height: 62px;
+      margin: 34px 0 0 calc(50% - 50vw);
+      padding: 13px 0 calc(13px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      background: rgba(8, 8, 10, 0.88);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+    }
+
+    .marquee-container {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeLoop 30s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .marquee-content {
+      display: flex;
+      align-items: center;
+      gap: clamp(30px, 5vw, 64px);
+      padding-right: clamp(30px, 5vw, 64px);
+      flex-shrink: 0;
+    }
+
+    .marquee-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 650;
+      color: rgba(255, 255, 255, 0.82);
+      transition: color 0.3s ease, transform 0.3s ease;
+      cursor: default;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .marquee-logo .icon {
+      width: 16px;
+      height: 16px;
+      opacity: 0.8;
+    }
+
+    .marquee-logo:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    @keyframes marqueeLoop {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @media (max-width: 640px) {
+      .logo-marquee-section {
+        min-height: 58px;
+        margin-top: 28px;
+        padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+      .marquee-logo { font-size: 0.9rem; }
+    }
+
+    /* SECTION HEADERS (PAGES 1, 2, 3, 4) */
+    .section-header-box {
+      margin-bottom: 22px;
+      display: inline-block;
+      background: rgba(9, 9, 11, 0.54);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 16px 26px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4.2vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.5);
+    }
+
+    .section-desc {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.5;
+      font-weight: 500;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+    }
+
+    /* FILTER BAR */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(9, 9, 11, 0.5);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .filter-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .filter-btn.is-active {
+      background: #ffffff;
+      color: #111111;
+      border-color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    }
+
+    /* BENTO GRID & CARDS */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .bento-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 24px;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      color: #111;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-hover);
+    }
+
+    .bento-card.is-hidden {
+      display: none !important;
+    }
+.card-category-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      width: fit-content;
+      background: #f4f4f5;
+      color: #52525b;
+    }
+
+    .tag-data { background: #e0f2fe; color: #0369a1; }
+    .tag-web { background: #ecfdf5; color: #047857; }
+    .tag-creative { background: #fdf2f8; color: #be185d; }
+
+    .bento-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #111;
+      letter-spacing: -0.02em;
+    }
+
+    .bento-card p {
+      color: #4b5563;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #f4f4f5;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-stack span {
+      background: #f4f4f5;
+      padding: 4px 9px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #27272a;
+    }
+
+    .col-span-12 { grid-column: span 12; }
+    .col-span-8 { grid-column: span 8; }
+    .col-span-6 { grid-column: span 6; }
+    .col-span-4 { grid-column: span 4; }
+
+    @media (max-width: 900px) {
+      .col-span-8,
+      .col-span-6,
+      .col-span-4 {
+        grid-column: span 12;
+      }
+    }
+
+    /* SKILL PILLS */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      padding: 6px 12px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #18181b;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+      transition: all 0.2s;
+    }
+
+    .skill-pill:hover {
+      background: #f4f4f5;
+      transform: translateY(-2px);
+    }
+
+    .skill-lvl {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .skill-lvl.adv { background: #dcfce7; color: #15803d; }
+    .skill-lvl.int { background: #fef3c7; color: #b45309; }
+
+    /* METRICS */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .metrics {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 28px;
+      }
+    }
+
+    .metric {
+      background: var(--card-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 20px 14px;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.2s;
+      color: #111;
+    }
+
+    .metric:hover {
+      transform: translateY(-3px);
+    }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      color: #71717a;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    /* ========================================================
+       PAGE 5 (CONTACT): PHOTOGRAPHY SHOWCASE
+       ======================================================== */
+    .contact-container {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      max-width: 660px;
+      margin: 0 auto;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      background: rgba(9, 9, 11, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 15px 20px;
+      border-radius: 18px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      width: 100%;
+      color: #ffffff;
+    }
+
+    .input-group input::placeholder,
+    .input-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+      border-color: #ffffff;
+      background: rgba(9, 9, 11, 0.76);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+    }
+
+    .contact-info {
+      margin-top: 32px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: rgba(9, 9, 11, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 10px 18px;
+      border-radius: 100px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    }
+
+    .contact-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+      border-color: #ffffff;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.85);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* PROGRESS BAR */
+    .progress-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: rgba(255,255,255,0.15);
+      z-index: 150;
+      pointer-events: none;
+    }
+
+    .progress-bar i {
+      display: block;
+      height: 100%;
+      background: #ffffff;
+      transform: scaleX(var(--scroll));
+      transform-origin: left center;
+      transition: transform 0.3s ease;
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      pointer-events: auto;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      color: #111;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 28px;
+      padding: 34px 30px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+      position: relative;
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.is-open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #f4f4f5;
+      cursor: pointer;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #52525b;
+      transition: background 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      background: #e4e4e7;
+      color: #111;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .modal-subtitle {
+      font-size: 0.85rem;
+      color: #71717a;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .resume-modal-card {
+      max-width: 780px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 34px clamp(20px, 4vw, 42px);
+    }
+
+    .resume-preview-header {
+      padding: 4px 42px 18px 0;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 18px;
+    }
+
+    .resume-preview-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.2;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .resume-preview-role {
+      color: #4b5563;
+      font-size: .92rem;
+      margin-top: 6px;
+    }
+
+    .resume-contact-line {
+      color: #6b7280;
+      font-size: .78rem;
+      line-height: 1.7;
+      margin-top: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .resume-contact-line a {
+      color: #374151;
+      text-decoration: underline;
+    }
+
+    .resume-preview-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .9fr;
+      gap: 24px;
+    }
+
+    .resume-preview-section {
+      margin-bottom: 17px;
+    }
+
+    .resume-preview-section h4 {
+      color: #111827;
+      font: 800 .78rem var(--font-display);
+      letter-spacing: .09em;
+      margin-bottom: 7px;
+    }
+
+    .resume-preview-section p,
+    .resume-preview-section li {
+      color: #4b5563;
+      font-size: .83rem;
+      line-height: 1.65;
+    }
+
+    .resume-preview-section ul {
+      padding-left: 18px;
+    }
+
+    .resume-project {
+      margin-bottom: 11px;
+    }
+
+    .resume-project strong {
+      display: block;
+      color: #1f2937;
+      font-size: .86rem;
+      margin-bottom: 2px;
+    }
+
+    .resume-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .resume-actions .btn {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      padding: 12px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.35;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .resume-actions .resume-download-btn {
+      grid-column: 1 / -1;
+      font-weight: 800;
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .resume-actions .resume-download-btn:hover {
+      background: #27272a;
+    }
+
+    @media (max-width: 640px) {
+      .resume-modal-card {
+        width: calc(100% - 20px);
+        max-width: 520px;
+        max-height: calc(100dvh - 20px);
+        padding: 26px 16px 18px;
+        border-radius: 18px;
+      }
+      .resume-preview-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .resume-preview-header {
+        padding-right: 34px;
+      }
+      .resume-actions {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-top: 15px;
+        padding-top: 13px;
+      }
+      .resume-actions .btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 14px;
+        font-size: .88rem;
+        border-radius: 12px;
+      }
+      .resume-actions .resume-download-btn {
+        grid-column: auto;
+      }
+    }
+
+    .modal-body {
+      font-size: 0.92rem;
+      color: #4b5563;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* PORTFOLIO SECTIONS & PROJECT MODAL */
+    .project-details-btn {
+      margin-top: 14px;
+      padding: 10px 16px;
+      border: 1px solid #d4d4d8;
+      border-radius: 100px;
+      background: #111;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .project-details-btn:hover {
+      background: #fff;
+      color: #111;
+      transform: translateY(-2px);
+    }
+
+    #projectModal .modal-card {
+      max-width: 760px;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    #projectModal .modal-body {
+      line-height: 1.75;
+      margin-top: 18px;
+    }
+
+    #projectModal .modal-body h4 {
+      margin: 18px 0 6px;
+      color: #111;
+    }
+
+    #projectModal .modal-body p {
+      margin-bottom: 12px;
+    }
+
+    .upgrade-section {
+      margin-top: 34px;
+      scroll-margin-top: 96px;
+    }
+
+    .upgrade-section .section-header-box {
+      margin-bottom: 18px;
+    }
+
+    .about-panel {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(220px, 0.78fr) minmax(0, 1.55fr);
+      gap: clamp(24px, 4vw, 52px);
+      overflow: hidden;
+      padding: clamp(24px, 4vw, 46px);
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255,255,255,0.11), transparent 34%),
+        linear-gradient(135deg, rgba(22, 24, 29, 0.96), rgba(8, 9, 12, 0.91));
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 28px;
+      box-shadow: 0 24px 65px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.08);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .about-panel::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      width: 260px;
+      height: 260px;
+      right: -90px;
+      bottom: -140px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(255,255,255,0.025), 0 0 0 58px rgba(255,255,255,0.018);
+    }
+
+    .about-intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 4px 0;
+    }
+
+    .about-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: rgba(255,255,255,0.62);
+      font-size: 0.72rem;
+      font-weight: 750;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .about-kicker::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: rgba(255,255,255,0.7);
+    }
+
+    .about-intro h3 {
+      max-width: 340px;
+      margin: 18px 0 0;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      line-height: 1.04;
+      letter-spacing: -0.055em;
+    }
+
+    .about-index {
+      color: rgba(255,255,255,0.42);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .about-copy {
+      align-self: center;
+      padding-left: clamp(0px, 2.5vw, 30px);
+      border-left: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .about-copy p {
+      max-width: 760px;
+      margin: 0;
+      color: rgba(255,255,255,0.82);
+      font-size: 0.97rem;
+      line-height: 1.9;
+      letter-spacing: 0.005em;
+    }
+
+    .about-copy p + p { margin-top: 17px; }
+
+    .about-focus {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 24px;
+    }
+
+    .about-focus span {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,0.17);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.055);
+      color: rgba(255,255,255,0.82);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+      .about-panel {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        border-radius: 22px;
+      }
+      .about-intro h3 {
+        max-width: 520px;
+        font-size: clamp(2rem, 9vw, 2.8rem);
+      }
+      .about-copy {
+        padding: 22px 0 0;
+        border-left: 0;
+        border-top: 1px solid rgba(255,255,255,0.16);
+      }
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: rgba(255,255,255,.94);
+      color: #111;
+      border-radius: 18px;
+      padding: 18px 20px 18px 24px;
+      border-left: 4px solid #111;
+      box-shadow: var(--card-shadow);
+    }
+
+    .timeline-item .timeline-date {
+      display: inline-block;
+      color: #52525b;
+      font-size: .76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: 5px;
+    }
+
+    .timeline-item p {
+      color: #52525b;
+      font-size: .88rem;
+      line-height: 1.6;
+    }
+
+    .certificate-card,
+    .lab-card,
+    .dashboard-panel {
+      background: rgba(255,255,255,.94);
+      color: #111;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .certificate-image {
+      width: 100%;
+      height: 180px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #18181b;
+    }
+
+    .certificate-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .certificate-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #111;
+      text-decoration: none;
+    }
+
+    .certificate-link:hover {
+      text-decoration: underline;
+    }
+
+    .certificate-card h3,
+    .lab-card h3,
+    .dashboard-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin: 8px 0;
+    }
+
+    .certificate-card p,
+    .lab-card p,
+    .dashboard-panel p {
+      color: #52525b;
+      font-size: .88rem;
+      line-height: 1.6;
+    }
+
+    .status-label {
+      display: inline-block;
+      background: #f4f4f5;
+      color: #52525b;
+      border-radius: 100px;
+      padding: 5px 10px;
+      font-size: .7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .repo-card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: rgba(255,255,255,.95);
+      color: #111;
+      border-radius: 18px;
+      padding: 18px;
+      text-decoration: none;
+      box-shadow: var(--card-shadow);
+      transition: transform .2s ease;
+      min-width: 0;
+    }
+
+    .repo-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .repo-card strong {
+      overflow-wrap: anywhere;
+    }
+
+    .repo-card p {
+      color: #52525b;
+      font-size: .84rem;
+      line-height: 1.5;
+    }
+
+    .repo-meta {
+      color: #71717a;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    .github-status {
+      color: #fff;
+      font-size: .85rem;
+      margin: 12px 0;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .upgrade-section .bento-grid {
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .about-panel,
+      .certificate-card,
+      .lab-card,
+      .dashboard-panel {
+        padding: 18px;
+      }
+      #projectModal .modal-card {
+        padding: 30px 20px;
+      }
+    }
+
+    /* =====================================
+       POWER BI PROJECT SHOWCASE
+       ===================================== */
+    .pbi-project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 35px;
+    }
+
+    .pbi-project-card {
+      overflow: hidden;
+      border-radius: 18px;
+      background: #141414 !important;
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.09);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .pbi-project-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255,255,255,0.25);
+    }
+
+    .pbi-project-image {
+      height: 190px;
+      position: relative;
+      overflow: hidden;
+      background: #252525;
+    }
+
+    .pbi-project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .pbi-project-card:hover .pbi-project-image img {
+      transform: scale(1.06);
+    }
+
+    .pbi-image-label {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: #fff;
+      background: rgba(0,0,0,0.75);
+      padding: 7px 10px;
+      border-radius: 5px;
+    }
+
+    .pbi-project-content {
+      padding: 23px;
+    }
+
+    .pbi-project-category {
+      display: inline-block;
+      color: #a5a5a5;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .pbi-project-content h3 {
+      font-size: 19px;
+      margin: 12px 0;
+    }
+
+    .pbi-project-content p {
+      color: #a1a1aa;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .pbi-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .pbi-tools span {
+      padding: 6px 10px;
+      border-radius: 5px;
+      background: #242424;
+      color: #dddddd;
+      font-size: 11px;
+    }
+
+    .pbi-view-btn {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      background: transparent;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      transition: 0.3s ease;
+    }
+
+    .pbi-view-btn:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* DASHBOARD VIEWER */
+    .pbi-viewer {
+      margin-top: 55px;
+      padding: 25px;
+      border-radius: 18px;
+      background: #141414 !important;
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .pbi-viewer[hidden] {
+      display: none !important;
+    }
+
+    .pbi-viewer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .pbi-viewer-header h3 {
+      margin: 10px 0 5px;
+    }
+
+    .pbi-viewer-header p {
+      color: #a1a1aa;
+      font-size: 13px;
+    }
+
+    .pbi-close-btn {
+      padding: 10px 15px;
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .pbi-frame-container {
+      width: 100%;
+      height: 600px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #222;
+    }
+
+    .pbi-frame-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .pbi-viewer-note {
+      margin-top: 15px;
+      color: #a1a1aa;
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .pbi-project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pbi-project-grid {
+        grid-template-columns: 1fr;
+      }
+      .pbi-project-image {
+        height: 210px;
+      }
+      .pbi-viewer {
+        padding: 15px;
+      }
+      .pbi-viewer-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .pbi-frame-container {
+        height: 420px;
+      }
+      .pbi-close-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-brand">IAM FRANKLIN</div>
+      <div class="loader-tagline">DATA · CODE · INNOVATION</div>
+      <div class="loader-pct-wrap">
+        <span class="loader-pct-num" id="loaderPct">0</span><span class="loader-pct-suffix">%</span>
+      </div>
+      <div id="loader-bar-wrap"><div id="loader-bar"></div></div>
+      <div class="loader-caption" id="loaderCaption">Loading portfolio experience...</div>
+    </div>
+  </div>
+
+  <!-- FULL-BLEED REALISTIC PHOTOGRAPHY BACKGROUNDS -->
+  <div class="bg-container">
+    <div class="bg-slide" id="bgSlide0" style="background-image: url('background\ 1.jpg');"></div>
+    <div class="bg-slide" id="bgSlide1" style="background-image: url('background\ 2.jpg');"></div>
+    <div class="bg-slide" id="bgSlide2" style="background-image: url('background\ 3.jpg');"></div>
+    <div class="bg-slide" id="bgSlide3" style="background-image: url('background\ 4.jpg');"></div>
+    <div class="bg-slide" id="bgSlide4" style="background-image: url('background\ 5.jpg');"></div>
+    <div class="bg-slide" id="bgSlide5" style="background-image: url('background\ 6.jpg');"></div>
+  </div>
+  <div class="bg-overlay"></div>
+
+  <!-- RIGHT SIDE SLIDE INDICATORS (DESKTOP) -->
+  <div class="slide-indicator" id="slideIndicator">
+    <button class="dot-btn is-active" data-nav="0" aria-label="Slide 1 - Home"><span class="dot-tooltip">Home</span></button>
+    <button class="dot-btn" data-nav="1" aria-label="Slide 2 - Projects"><span class="dot-tooltip">Projects</span></button>
+    <button class="dot-btn" data-nav="2" aria-label="Slide 3 - Skills"><span class="dot-tooltip">Skills</span></button>
+    <button class="dot-btn" data-nav="3" aria-label="Slide 4 - Growth"><span class="dot-tooltip">Growth</span></button>
+    <button class="dot-btn" data-nav="4" aria-label="Slide 5 - Explore"><span class="dot-tooltip">Explore</span></button>
+    <button class="dot-btn" data-nav="5" aria-label="Slide 6 - Contact"><span class="dot-tooltip">Contact</span></button>
+  </div>
+
+  <!-- TOP FLOATING NAVBAR -->
+  <nav class="navbar" id="mainNavbar">
+    <a href="#" class="nav-brand" data-nav-home>
+      <span class="nav-brand-dot"></span>
+      IAM FRANKLIN
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link is-active" data-nav="0">Home</a>
+      <a class="nav-link" data-nav="1">Projects</a>
+      <a class="nav-link" data-nav="2">Skills</a>
+      <a class="nav-link" data-nav="3">Achievements</a>
+      <a class="nav-link" data-nav="4">Explore</a>
+      <a class="nav-link" data-nav="5">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-cta" id="resumeBtn">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Resume
+      </button>
+      <button class="nav-menu-btn" id="navMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE DRAWER & SCRIM -->
+  <div class="nav-scrim" id="navScrim"></div>
+  <div class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true">
+    <div class="nav-drawer-header">
+      <div class="nav-drawer-title">
+        <span class="nav-brand-dot"></span>
+        Portfolio Menu
+      </div>
+      <button class="nav-drawer-close" id="drawerCloseBtn" type="button" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="nav-drawer-inner">
+      <a class="nav-drawer-link" data-nav="0">
+        <span class="link-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+        Home
+      </a>
+      <a class="nav-drawer-link" data-nav="1">
+        <span class="link-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+        Projects
+      </a>
+      <a class="nav-drawer-link" data-nav="2">
+        <span class="link-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+        Skills
+      </a>
+      <a class="nav-drawer-link" data-nav="3">
+        <span class="link-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></span>
+        Achievements
+      </a>
+      <a class="nav-drawer-link" data-nav="4">
+        <span class="link-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+        Explore
+      </a>
+      <a class="nav-drawer-link" data-nav="5">
+        <span class="link-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+        Contact
+      </a>
+      <div class="drawer-section-label">Explore sections</div>
+      <a class="nav-drawer-link" data-section-target="aboutSection">
+        <span class="link-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        About Me
+      </a>
+      <a class="nav-drawer-link" data-section-target="learningSection">
+        <span class="link-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        Learning Journey
+      </a>
+      <a class="nav-drawer-link" data-section-target="certificationsSection">
+        <span class="link-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22l4-2 4 2v-4H8v4z"/></svg></span>
+        Certifications
+      </a>
+      <a class="nav-drawer-link" data-section-target="githubSection">
+        <span class="link-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span>
+        GitHub Projects
+      </a>
+      <a class="nav-drawer-link" data-section-target="powerBiSection">
+        <span class="link-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+        Power BI Showcase
+      </a>
+      <a class="nav-drawer-link" data-section-target="wisdomLabSection">
+        <span class="link-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+        Franklin's Lab
+      </a>
+      <a class="nav-drawer-cta" id="drawerResumeBtn">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        View Full Resume
+      </a>
+    </div>
+  </div>
+
+  <!-- MAIN VIEWPORT STAGE -->
+  <div id="ui-layer">
+    <main class="stage">
+
+      <!-- PAGE 0: HOME -->
+      <section class="page is-active" data-index="0">
+        <div class="page-inner">
+          <div class="hero-container reveal-3d">
+            <div class="hero-badge">Aspiring Software Developer · Data Enthusiast</div>
+            <h1 class="hero-title">QUARSHIE FRANKLIN <br>WISDOM KWAMI</h1>
+            <p class="hero-desc">
+              I am a technology professional driven by a passion for solving complex, real-world problems through code and data. With a strong foundation in data analytics, artificial intelligence, and full-stack software development, I specialize in engineering scalable digital solutions that deliver measurable value. Constantly exploring emerging technologies, I am committed to building impactful software that drives innovation across Ghana and the global tech ecosystem.
+            </p>
+            <div class="btn-group">
+              <a href="#" class="btn btn-primary" data-nav="1">Explore Projects →</a>
+              <a href="#" class="btn btn-secondary" data-nav="4">Let's Connect</a>
+            </div>
+
+            <!-- FULL-WIDTH MARQUEE BELOW THE HERO ACTION BUTTONS -->
+            <div class="logo-marquee-section">
+              <div class="marquee-container" aria-label="Technologies Marquee">
+                <div class="marquee-track">
+                  <!-- TRACK SET 1 -->
+                  <div class="marquee-content">
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Python</div>
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/></svg> React</div>
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Power BI</div>
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg> MySQL</div>
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg> Node.js</div>
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> R Studio</div>
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Blender</div>
+                  </div>
+                  <!-- TRACK SET 2 -->
+                  <div class="marquee-content" aria-hidden="true">
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Python</div>
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/></svg> React</div>
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Power BI</div>
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg> MySQL</div>
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg> Node.js</div>
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> R Studio</div>
+                    <div class="marquee-logo"><svg class="icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Blender</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 1: PROJECTS -->
+      <section class="page" data-index="1">
+        <div class="page-inner">
+          <div class="section-header-box reveal-3d">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-desc">A curated selection of technical, analytical, and creative engineering work.</p>
+          </div>
+
+          <!-- CATEGORY FILTERS -->
+          <div class="filter-bar reveal-3d" id="projectFilterBar">
+            <button class="filter-btn is-active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="data">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Data & Analytics
+            </button>
+            <button class="filter-btn" data-filter="web">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Web & Software
+            </button>
+            <button class="filter-btn" data-filter="creative">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              Creative & Media
+            </button>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Retail Sales Analysis -->
+            <div class="bento-card col-span-6 reveal-3d" data-category="data">
+<span class="card-category-tag tag-data">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Data Analytics
+              </span>
+              <h3>Retail Sales Analysis</h3>
+              <p>Analyzing retail transaction records to uncover seasonal sales patterns, customer behavior, and actionable executive insights.</p>
+              <div class="card-footer">
+                <div class="tech-stack">
+                  <span>Excel</span><span>SQL</span><span>Power BI</span><span>Python</span><span>R</span>
+                </div>
+                <button class="project-details-btn" type="button" data-project="retail">View Project Details →</button>
+              </div>
+            </div>
+
+            <!-- SavageiStore Website -->
+            <div class="bento-card col-span-6 reveal-3d" data-category="web">
+<span class="card-category-tag tag-web">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                Web Development
+              </span>
+              <h3>SavageiStore Website</h3>
+              <p>A modern and visually engaging business website developed for a client, featuring a clean layout, creative design, well-structured sections, responsive interfaces, and intuitive navigation to showcase the brand and its offerings while delivering a smooth browsing experience across different devices.</p>
+              <div class="card-footer">
+                <div class="tech-stack">
+                  <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span>
+                </div>
+                <button class="project-details-btn" type="button" data-project="savageistore">View Project Details →</button>
+              </div>
+            </div>
+
+            <!-- Online Shop Web App -->
+            <div class="bento-card col-span-6 reveal-3d" data-category="web">
+<span class="card-category-tag tag-web">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                E-Commerce App
+              </span>
+              <h3>Online Shop Web</h3>
+              <p>A responsive shopping application with live product browsing, cart persistence, modular checkout, and inventory records.</p>
+              <div class="card-footer">
+                <div class="tech-stack">
+                  <span>React</span><span>Node.js</span><span>PHP</span><span>MySQL</span><span>CSS Flex/Grid</span>
+                </div>
+                <button class="project-details-btn" type="button" data-project="shop">View Project Details →</button>
+              </div>
+            </div>
+
+            <!-- Cultural Food Choices Research -->
+            <div class="bento-card col-span-6 reveal-3d" data-category="data">
+<span class="card-category-tag tag-data">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Statistical Research
+              </span>
+              <h3>Cultural Food Choices Research</h3>
+              <p>Empirical statistical investigation discovering how regional background and dietary culture shape student nutrition.</p>
+              <div class="card-footer">
+                <div class="tech-stack">
+                  <span>R</span><span>RStudio</span><span>Excel</span><span>Statistical Modeling</span>
+                </div>
+                <button class="project-details-btn" type="button" data-project="research">View Project Details →</button>
+              </div>
+            </div>
+
+            <!-- Motion Graphics & Visual Effects -->
+            <div class="bento-card col-span-8 reveal-3d" data-category="creative">
+<span class="card-category-tag tag-creative">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                Creative Production
+              </span>
+              <h3>Motion Graphics & Visual Effects</h3>
+              <p>High-fidelity motion design, 3D animations, promotional video editing, and dynamic visual brand storytelling.</p>
+              <div class="card-footer">
+                <div class="tech-stack">
+                  <span>After Effects</span><span>Premiere Pro</span><span>Blender 3D</span><span>Photoshop</span>
+                </div>
+                <button class="project-details-btn" type="button" data-project="motion">View Project Details →</button>
+              </div>
+            </div>
+
+            <!-- Innovation & Labs -->
+            <div class="bento-card col-span-4 reveal-3d" data-category="all">
+<span class="card-category-tag">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                Innovation
+              </span>
+              <h3>Labs & Experiments</h3>
+              <p>Actively prototyping web tools, AI workflows, API integrations, and cloud services.</p>
+              <div class="card-footer">
+                <div class="tech-stack">
+                  <span>Explore</span><span>Build</span><span>Innovate</span>
+                </div>
+                <button class="project-details-btn" type="button" data-project="labs">View Project Details →</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="reveal-3d" style="margin-top: 24px;">
+            <a href="https://github.com/franklin-builds"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="color:#ffffff; background: rgba(9,9,11,0.72); border: 1px solid rgba(255,255,255,0.24); padding: 10px 20px; border-radius: 100px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:9px; backdrop-filter: blur(8px);">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <span>View GitHub Repositories →</span>
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <!-- PAGE 2: SKILLS -->
+      <section class="page" data-index="2">
+        <div class="page-inner">
+          <div class="section-header-box reveal-3d">
+            <h2 class="section-title">Skills & Technologies</h2>
+            <p class="section-desc">My toolkit across data science, web development, and digital media.</p>
+          </div>
+
+          <div class="bento-grid">
+            <!-- DATA ANALYTICS -->
+            <div class="bento-card col-span-4 reveal-3d">
+              <span class="card-category-tag tag-data">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Data Analytics
+              </span>
+              <h3>Data Analytics</h3>
+              <p>Data wrangling, exploratory data analysis, business intelligence, and reporting.</p>
+              <div class="skills-container">
+                <span class="skill-pill">Excel <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">SQL / MySQL <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">Power BI <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">R Language <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">Python <span class="skill-lvl int">Int</span></span>
+              </div>
+            </div>
+
+            <!-- WEB DEVELOPMENT -->
+            <div class="bento-card col-span-4 reveal-3d">
+              <span class="card-category-tag tag-web">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                Web Development
+              </span>
+              <h3>Web & Software</h3>
+              <p>Building clean, accessible, and responsive client-server web applications.</p>
+              <div class="skills-container">
+                <span class="skill-pill">HTML5 / CSS3 <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">JavaScript <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">React <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">Node.js <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">PHP <span class="skill-lvl adv">Adv</span></span>
+              </div>
+            </div>
+
+            <!-- DATABASE MANAGEMENT -->
+            <div class="bento-card col-span-4 reveal-3d">
+              <span class="card-category-tag tag-web">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                Database Systems
+              </span>
+              <h3>Database Systems</h3>
+              <p>Relational database architecture, normalized schemas, and query optimization.</p>
+              <div class="skills-container">
+                <span class="skill-pill">MySQL <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">PostgreSQL <span class="skill-lvl int">Int</span></span>
+                <span class="skill-pill">ERD Modeling <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">DB Admin <span class="skill-lvl adv">Adv</span></span>
+              </div>
+            </div>
+
+            <!-- MOTION GRAPHICS -->
+            <div class="bento-card col-span-6 reveal-3d">
+              <span class="card-category-tag tag-creative">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                Creative Design
+              </span>
+              <h3>Creative & Visual Design</h3>
+              <p>Visual storytelling, 3D motion graphics, brand design, and video production.</p>
+              <div class="skills-container">
+                <span class="skill-pill">After Effects <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">Blender 3D <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">Photoshop <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">Illustrator <span class="skill-lvl adv">Adv</span></span>
+                <span class="skill-pill">Premiere Pro <span class="skill-lvl int">Int</span></span>
+              </div>
+            </div>
+
+            <!-- PROFESSIONAL SKILLS -->
+            <div class="bento-card col-span-6 reveal-3d">
+              <span class="card-category-tag">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                Methodologies
+              </span>
+              <h3>Core Competencies</h3>
+              <p>Professional skills that ensure effective communication and delivery.</p>
+              <div class="skills-container">
+                <span class="skill-pill">Analytical Thinking</span>
+                <span class="skill-pill">Problem Solving</span>
+                <span class="skill-pill">Technical Communication</span>
+                <span class="skill-pill">Project Planning</span>
+                <span class="skill-pill">Adaptability</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: ACHIEVEMENTS -->
+      <section class="page" data-index="3">
+        <div class="page-inner">
+          <div class="section-header-box reveal-3d">
+            <h2 class="section-title">Achievements & Growth</h2>
+            <p class="section-desc">A look at my academic journey, technical skills, projects, and continuous growth in technology.</p>
+          </div>
+
+          <div class="metrics">
+            <div class="metric reveal-3d">
+              <div class="metric-val">4+</div>
+              <div class="metric-label">Technology Interests</div>
+            </div>
+            <div class="metric reveal-3d">
+              <div class="metric-val">6+</div>
+              <div class="metric-label">Practical Projects</div>
+            </div>
+            <div class="metric reveal-3d">
+              <div class="metric-val">5+</div>
+              <div class="metric-label">Technical Skills</div>
+            </div>
+            <div class="metric reveal-3d">
+              <div class="metric-val">2026</div>
+              <div class="metric-label">Academic Journey</div>
+            </div>
+          </div>
+
+          <div class="bento-grid">
+            <div class="bento-card col-span-6 reveal-3d">
+              <span class="card-category-tag tag-web">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                Education
+              </span>
+              <h3>Computer Science at TTU</h3>
+              <p>Currently studying Computer Science at Takoradi Technical University, developing a strong foundation in programming, database systems, software development, and information technology.</p>
+            </div>
+
+            <div class="bento-card col-span-6 reveal-3d">
+              <span class="card-category-tag tag-data">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Data & Analytics
+              </span>
+              <h3>Exploring Data Analytics</h3>
+              <p>Building practical data analysis skills through hands-on exercises in Excel, SQL, and Power BI, with a focus on transforming raw data into meaningful insights.</p>
+            </div>
+
+            <div class="bento-card col-span-6 reveal-3d">
+              <span class="card-category-tag tag-web">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                Web Development
+              </span>
+              <h3>Turning Ideas into Websites</h3>
+              <p>Developing functional and visually appealing websites using modern web technologies, with practical experience creating personal and business-focused web projects.</p>
+            </div>
+
+            <div class="bento-card col-span-6 reveal-3d">
+              <span class="card-category-tag">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                Future Goals
+              </span>
+              <h3>Growing in Technology</h3>
+              <p>Continuously expanding my knowledge in data analytics, web development, cybersecurity, and IT support while working towards becoming a versatile technology professional.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: EXPLORE -->
+      <section class="page" data-index="4">
+        <div class="page-inner">
+          <div class="section-header-box reveal-3d">
+            <span class="hero-badge" style="margin-bottom:12px;">More to Explore</span>
+            <h2 class="section-title">Explore</h2>
+            <p class="section-desc">Get to know me, follow my learning journey, and explore the work and experiments I am building.</p>
+          </div>
+
+          <!-- ABOUT ME -->
+          <section class="upgrade-section" id="aboutSection">
+            <div class="section-header-box reveal-3d">
+              <h2 class="section-title">About Me</h2>
+              <p class="section-desc">A little about my background, what drives me, and the direction I am growing in.</p>
+            </div>
+            <div class="about-panel reveal-3d">
+              <div class="about-intro">
+                <div>
+                  <span class="about-kicker">A quick introduction</span>
+                  <h3>Curious by nature. Driven by technology.</h3>
+                </div>
+                <span class="about-index">PROFILE / 01</span>
+              </div>
+              <div class="about-copy">
+                <p>
+                  I am a Computer Science student at Takoradi Technical University with a growing passion for data analytics, technology, and problem-solving. I enjoy understanding how technology can solve real-world problems, improve processes, and create useful digital experiences.
+                </p>
+                <p>
+                  I am especially interested in exploring data, finding patterns, turning information into meaningful insights, and building practical applications. I learn best by working on projects, testing ideas, and steadily improving my technical skills.
+                </p>
+                <p>
+                  My current learning interests include data analytics, artificial intelligence, web development, databases, cybersecurity, and creative technology. My goal is to keep building a strong technical foundation and grow into a versatile technology professional.
+                </p>
+                <div class="about-focus" aria-label="Areas of interest">
+                  <span>Data Analytics</span>
+                  <span>Web Development</span>
+                  <span>Artificial Intelligence</span>
+                  <span>Databases</span>
+                  <span>Cybersecurity</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- LEARNING JOURNEY -->
+          <section class="upgrade-section" id="learningSection">
+            <div class="section-header-box reveal-3d">
+              <h2 class="section-title">Learning Journey</h2>
+              <p class="section-desc">My academic progress, practical experiences, and continuous development in technology.</p>
+            </div>
+
+            <div class="timeline">
+              <article class="timeline-item reveal-3d">
+                <span class="timeline-date">Academic Foundation</span>
+                <h3>Computer Science at TTU</h3>
+                <p>Developing a strong foundation in programming, database management, computer systems, and problem-solving.</p>
+              </article>
+
+              <article class="timeline-item reveal-3d">
+                <span class="timeline-date">Data Analytics</span>
+                <h3>Turning Data into Insights</h3>
+                <p>Developing practical skills in Excel, SQL, R, and Power BI while exploring data cleaning, statistical analysis, and business intelligence.</p>
+              </article>
+
+              <article class="timeline-item reveal-3d">
+                <span class="timeline-date">Web Development</span>
+                <h3>Creating Digital Experiences</h3>
+                <p>Building responsive websites and database-driven applications using HTML, CSS, JavaScript, PHP, and MySQL.</p>
+              </article>
+
+              <article class="timeline-item reveal-3d">
+                <span class="timeline-date">Practical Experience</span>
+                <h3>Learning Through Projects</h3>
+                <p>Applying classroom knowledge to real-world projects, including website development, database design, and data analysis.</p>
+              </article>
+
+              <article class="timeline-item reveal-3d">
+                <span class="timeline-date">Future Direction</span>
+                <h3>Expanding My Technical Knowledge</h3>
+                <p>Exploring cybersecurity, artificial intelligence, advanced analytics, and emerging technologies to broaden my technical expertise.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- CERTIFICATIONS -->
+          <section class="upgrade-section" id="certificationsSection">
+            <div class="section-header-box reveal-3d">
+              <h2 class="section-title">Certifications</h2>
+              <p class="section-desc">
+                Professional certifications and courses that reflect my continuous learning and development.
+              </p>
+            </div>
+
+            <div class="bento-grid">
+              <!-- CERTIFICATE 1 -->
+              <article class="certificate-card col-span-4 reveal-3d">
+                <div class="certificate-image">
+                  <img src="cert 1.jpg" alt="Coursera Data Analytics certificate" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80';">
+                </div>
+                <span class="status-label">Completed</span>
+                <h3>Coursera Data Analytics</h3>
+                <p>Issuing Organisation</p>
+                <p>Completed: AUGUST, 2026</p>
+                <a href="YOUR-CERTIFICATE-LINK-1" target="_blank" rel="noopener noreferrer" class="certificate-link">
+                  View Certificate ↗
+                </a>
+              </article>
+
+              <!-- CERTIFICATE 2 -->
+              <article class="certificate-card col-span-4 reveal-3d">
+                <div class="certificate-image">
+                  <img src="cert 2.jpg" alt="IBM certificate" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1527427337751-fdca2f128ce5?auto=format&fit=crop&w=1000&q=80';">
+                </div>
+                <span class="status-label">Completed</span>
+                <h3>IBM Certificate</h3>
+                <p>Issuing Organisation</p>
+                <p>Completed: MARCH, 2026</p>
+                <a href="YOUR-CERTIFICATE-LINK-2" target="_blank" rel="noopener noreferrer" class="certificate-link">
+                  View Certificate ↗
+                </a>
+              </article>
+
+              <!-- CERTIFICATE 3 -->
+              <article class="certificate-card col-span-4 reveal-3d">
+                <div class="certificate-image">
+                  <img src="cert 3.jpg" alt="IBM certificate" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80';">
+                </div>
+                <span class="status-label">Completed</span>
+                <h3>IBM Certificate</h3>
+                <p>Issuing Organisation</p>
+                <p>Completed: MARCH, 2026</p>
+                <a href="YOUR-CERTIFICATE-LINK-3" target="_blank" rel="noopener noreferrer" class="certificate-link">
+                  View Certificate ↗
+                </a>
+              </article>
+            </div>
+          </section>
+
+          <!-- GITHUB REPOSITORY INTEGRATION -->
+          <section class="upgrade-section" id="githubSection">
+            <div class="section-header-box reveal-3d">
+              <h2 class="section-title">GitHub Projects</h2>
+              <p class="section-desc">Recent public repositories from my GitHub profile.</p>
+            </div>
+            <p class="github-status" id="githubStatus">Loading public repositories...</p>
+            <div class="repo-grid" id="githubRepos" aria-live="polite"></div>
+            <p style="margin-top:16px;">
+              <a class="btn btn-primary" href="https://github.com/franklin-builds" target="_blank" rel="noopener noreferrer">
+                View All GitHub Repositories →
+              </a>
+            </p>
+          </section>
+
+          <!-- POWER BI DASHBOARD SHOWCASE -->
+          <section class="upgrade-section" id="powerBiSection">
+            <div class="section-header-box reveal-3d">
+              <h2 class="section-title">Power BI Dashboard Showcase</h2>
+              <p class="section-desc">
+                Exploring data, uncovering insights, and transforming information
+                into meaningful business decisions through interactive dashboards.
+              </p>
+            </div>
+
+            <div class="pbi-project-grid">
+              <!-- PROJECT 1 -->
+              <article class="pbi-project-card reveal-3d">
+                <div class="pbi-project-image">
+                  <img src="sales.jpg" alt="Sales performance dashboard preview" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80';">
+                  <span class="pbi-image-label">01 / SALES ANALYTICS</span>
+                </div>
+                <div class="pbi-project-content">
+                  <span class="pbi-project-category">Business Intelligence</span>
+                  <h3>Sales Performance Analysis</h3>
+                  <p>
+                    An interactive analysis of sales performance, revenue trends,
+                    product performance and business growth.
+                  </p>
+                  <div class="pbi-tools">
+                    <span>Power BI</span>
+                    <span>Excel</span>
+                    <span>SQL</span>
+                  </div>
+                  <button class="pbi-view-btn" data-dashboard-url="PASTE_DASHBOARD_1_EMBED_URL">
+                    View Dashboard <span>↗</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- PROJECT 2 -->
+              <article class="pbi-project-card reveal-3d">
+                <div class="pbi-project-image">
+                  <img src="business.jpg" alt="Business analytics dashboard preview" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80';">
+                  <span class="pbi-image-label">02 / BUSINESS ANALYTICS</span>
+                </div>
+                <div class="pbi-project-content">
+                  <span class="pbi-project-category">Business Intelligence</span>
+                  <h3>Business Performance Dashboard</h3>
+                  <p>
+                    A business-focused dashboard designed to monitor key
+                    performance indicators and identify growth opportunities.
+                  </p>
+                  <div class="pbi-tools">
+                    <span>Power BI</span>
+                    <span>Excel</span>
+                  </div>
+                  <button class="pbi-view-btn" data-dashboard-url="PASTE_DASHBOARD_2_EMBED_URL">
+                    View Dashboard <span>↗</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- PROJECT 3 -->
+              <article class="pbi-project-card reveal-3d">
+                <div class="pbi-project-image">
+                  <img src="Customer.jpg" alt="Customer insights dashboard preview" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1527427337751-fdca2f128ce5?auto=format&fit=crop&w=1200&q=80';">
+                  <span class="pbi-image-label">03 / CUSTOMER INSIGHTS</span>
+                </div>
+                <div class="pbi-project-content">
+                  <span class="pbi-project-category">Data Analytics</span>
+                  <h3>Customer Insights Analysis</h3>
+                  <p>
+                    An exploration of customer behaviour, purchasing patterns
+                    and customer trends using data visualization.
+                  </p>
+                  <div class="pbi-tools">
+                    <span>Power BI</span>
+                    <span>SQL</span>
+                    <span>Excel</span>
+                  </div>
+                  <button class="pbi-view-btn" data-dashboard-url="PASTE_DASHBOARD_3_EMBED_URL">
+                    View Dashboard <span>↗</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- INTERACTIVE DASHBOARD VIEWER -->
+            <div class="pbi-viewer reveal-3d" id="pbiViewer" hidden>
+              <div class="pbi-viewer-header">
+                <div>
+                  <span class="pbi-project-category">LIVE REPORT</span>
+                  <h3 id="pbiViewerTitle">Interactive Dashboard</h3>
+                  <p>Explore the selected report below.</p>
+                </div>
+                <button type="button" class="pbi-close-btn" id="pbiClose">
+                  Close Viewer &times;
+                </button>
+              </div>
+              <div class="pbi-frame-container">
+                <iframe id="pbiFrame" title="Interactive Power BI dashboard" loading="lazy" allowfullscreen></iframe>
+              </div>
+              <p class="pbi-viewer-note" id="pbiFeedback" role="status">
+                Select a dashboard project above to view its report.
+              </p>
+            </div>
+          </section>
+
+          <!-- FRANKLIN'S LAB -->
+          <section class="upgrade-section" id="wisdomLabSection">
+            <div class="section-header-box reveal-3d">
+              <h2 class="section-title">Franklin's Lab</h2>
+              <p class="section-desc">A digital workshop for experiments, prototypes, and technical learning.</p>
+            </div>
+            <div class="lab-grid">
+              <article class="lab-card reveal-3d">
+                <span class="card-category-tag tag-data">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                  Data & AI
+                </span>
+                <h3>Data and AI Experiments</h3>
+                <p>Small experiments with Python, data analysis, AI tools, and intelligent workflows.</p>
+                <span class="status-label">Exploring</span>
+              </article>
+              <article class="lab-card reveal-3d">
+                <span class="card-category-tag tag-web">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  Web & APIs
+                </span>
+                <h3>Web Tools and Integrations</h3>
+                <p>Testing JavaScript features, APIs, responsive interfaces, and useful web utilities.</p>
+                <span class="status-label">Building</span>
+              </article>
+              <article class="lab-card reveal-3d">
+                <span class="card-category-tag tag-web">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                  Databases
+                </span>
+                <h3>Database Practice</h3>
+                <p>Practising SQL queries, relational modelling, data integrity, and database-backed applications.</p>
+                <span class="status-label">Practising</span>
+              </article>
+              <article class="lab-card reveal-3d">
+                <span class="card-category-tag tag-creative">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Cybersecurity
+                </span>
+                <h3>Security Learning</h3>
+                <p>Learning networking, security concepts, safe lab exercises, and basic defensive practices.</p>
+                <span class="status-label">Learning</span>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- PAGE 5: CONTACT -->
+      <section class="page" data-index="5">
+        <div class="page-inner">
+          <div class="contact-container reveal-3d">
+            <div class="hero-badge" style="margin-bottom:12px;">Get In Touch</div>
+            <h2 class="section-title">Let's Build Together</h2>
+            <p class="section-desc" style="max-width:520px; margin: 0 auto;">
+              Have a project, internship opportunity, or idea in mind? Let's connect and collaborate!
+            </p>
+
+            <div class="input-group">
+              <input type="text" id="contactName" placeholder="Your full name" required>
+              <input type="email" id="contactEmail" placeholder="Your email address" required>
+              <textarea id="contactMsg" rows="4" placeholder="What would you like to build together?" required></textarea>
+              <button class="btn btn-primary" id="sendMsgBtn" type="button" style="align-self:center; margin-top:8px;">
+                Send Message
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+              <div id="formFeedback" style="font-size:0.9rem; margin-top:6px; font-weight:700; min-height: 20px;"></div>
+            </div>
+
+            <div class="contact-info">
+              <a href="mailto:iamqfranklin@gmail.com" class="contact-link">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                iamqfranklin@gmail.com
+              </a>
+              <a href="https://www.linkedin.com/in/wisdom-franklin-kwami-quarshie-/" class="contact-link" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+              </a>
+              <a href="https://github.com/franklin-builds" class="contact-link" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                GitHub
+              </a>
+            </div>
+
+            <footer>
+              <div class="footer-links">
+                <a href="#" id="footerResumeBtn">Resume</a>
+                <a href="https://github.com/franklin-builds" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="mailto:iamqfranklin@gmail.com">Email</a>
+              </div>
+              <div>
+                &copy; <span id="currentYear"></span> Quarshie Franklin Kwami Wisdom
+              </div>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="projectTitle">
+      <button class="modal-close-btn" id="projectModalClose" aria-label="Close project details">&times;</button>
+      <span class="card-category-tag tag-data" id="projectCategory">Project Category</span>
+      <h3 class="modal-title" id="projectTitle">Project Title</h3>
+      <div class="modal-body" id="projectDescription"></div>
+      <div class="modal-actions" id="projectLinks"></div>
+    </div>
+  </div>
+
+  <!-- RESUME MODAL -->
+  <div class="modal-backdrop" id="resumeModal">
+    <div class="modal-card resume-modal-card" role="dialog" aria-modal="true" aria-labelledby="resumePreviewName">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close resume preview">&times;</button>
+      
+      <div class="resume-preview-header">
+        <h3 class="resume-preview-name" id="resumePreviewName">Quarshie Franklin Kwami Wisdom</h3>
+        <p class="resume-preview-role">Computer Science Student | Aspiring Data Analyst | Web Development Enthusiast</p>
+        <p class="resume-contact-line">
+          Email: <a href="mailto:iamqfranklin@gmail.com">iamqfranklin@gmail.com</a><br>
+          <a href="https://github.com/franklin-builds" target="_blank" rel="noopener noreferrer">github.com/franklin-builds</a> · 
+          <a href="https://www.linkedin.com/in/wisdom-franklin-kwami-quarshie-/" target="_blank" rel="noopener noreferrer">linkedin.com/in/wisdom-franklin-kwami-quarshie-/</a>
+        </p>
+      </div>
+      
+      <div class="resume-preview-grid">
+        <!-- LEFT COLUMN -->
+        <div>
+          <section class="resume-preview-section">
+            <h4>PROFILE</h4>
+            <p>Analytical Computer Science undergraduate at Takoradi Technical University with hands-on experience in data analysis, relational database design, and full-stack web development. Skilled in cleaning datasets, querying SQL databases, building interactive dashboards, and developing responsive web applications through academic and team-based projects. Driven to apply data-informed problem-solving and modern software tools to build practical, high-impact digital solutions.</p>
+          </section>
+          
+          <section class="resume-preview-section">
+            <h4>PROJECT EXPERIENCE</h4>
+            
+            <div class="resume-project">
+              <strong>Retail Sales Analysis</strong>
+              <p>Working with retail sales data to clean and explore records, calculate revenue, and identify sales trends using spreadsheet and data-analysis tools.</p>
+            </div>
+            
+            <div class="resume-project">
+              <strong>SavageiStore Website</strong>
+              <p>Developed a website for a friend, focusing on creating a visually appealing interface, organised website sections, responsive layouts, and smooth navigation. The project provided practical experience in translating a business idea into a functional web presence.</p>
+            </div>
+            
+            <div class="resume-project">
+              <strong>Online Shop Web Application</strong>
+              <p>Developing a group web project with a responsive interface and planned shopping features, using web technologies and a PHP/MySQL environment.</p>
+            </div>
+            
+            <div class="resume-project">
+              <strong>Cultural Background and Food Choices Research</strong>
+              <p>Collected questionnaire responses and worked with a 50-response dataset for coursework, using Excel and R/RStudio for data handling and analysis.</p>
+            </div>
+          </section>
+        </div>
+        
+        <!-- RIGHT COLUMN -->
+        <div>
+          <section class="resume-preview-section">
+            <h4>TOOLS AND TECHNICAL AREAS</h4>
+            
+            <p><strong>Data and analysis:</strong></p>
+            <p>Excel, Power Query, SQL, Power BI, Python, R</p>
+            
+            <p style="margin-top:8px"><strong>Web and databases:</strong></p>
+            <p>HTML, CSS, JavaScript, PHP, MySQL</p>
+            
+            <p style="margin-top:8px"><strong>Areas of interest:</strong></p>
+            <p>Data analytics, database systems, web development, cybersecurity, and AI</p>
+            
+            <p style="margin-top:8px; font-size: 0.78rem; font-style: italic; color: #71717a;">
+              These tools and areas reflect coursework, project use, and ongoing learning. No proficiency level or professional certification is claimed in this draft.
+            </p>
+          </section>
+          
+          <section class="resume-preview-section">
+            <h4>CURRENT LEARNING FOCUS</h4>
+            <p>Developing practical skills in data analysis, SQL, dashboard reporting, web application development, and foundational cybersecurity concepts.</p>
+          </section>
+          
+          <section class="resume-preview-section">
+            <h4>ADDITIONAL INFORMATION</h4>
+            <ul>
+              <li>Interested in practical technology projects and continuous technical development.</li>
+              <li>Able to work with analytical problems and explore technology-based solutions.</li>
+              <li>Open to learning opportunities, internships, and collaborative projects.</li>
+            </ul>
+          </section>
+          
+          <section class="resume-preview-section">
+            <h4>REFERENCES</h4>
+            <p>Available on request.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="resume-actions">
+        <a href="wisdom_resume.pdf" class="btn btn-primary resume-download-btn" download="Quarshie_Wisdom_Resume.pdf">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Resume (PDF)
+        </a>
+        <a href="mailto:iamqfranklin@gmail.com?subject=Resume%20Enquiry%20-%20Quarshie%20Wisdom" class="btn btn-secondary" style="color:#111; background:#f4f4f5; border:1px solid #e4e4e7;">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contact by Email
+        </a>
+        <a href="https://www.linkedin.com/in/wisdom-franklin-kwami-quarshie-/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="color:#111; background:#f4f4f5; border:1px solid #e4e4e7;">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn Profile
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar"><i id="progressBarFill"></i></div>
+
+  <script>
+    (function () {
+      // 1. Dynamic Copyright Year
+      const currentYearSpan = document.getElementById('currentYear');
+      if (currentYearSpan) {
+        currentYearSpan.textContent = new Date().getFullYear();
+      }
+
+      // 2. State & Page Elements
+      const pages = Array.from(document.querySelectorAll('.page'));
+      const bgSlides = Array.from(document.querySelectorAll('.bg-slide'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const drawerLinks = Array.from(document.querySelectorAll('.nav-drawer-link'));
+      const dotBtns = Array.from(document.querySelectorAll('.dot-btn'));
+      const totalPages = pages.length;
+
+      // Safari tints the strip behind the clock/battery with theme-color.
+      // Set one hex per background image so it blends with that photo's top edge.
+      const themeMeta = document.getElementById('themeColorMeta');
+      const slideColors = ['#16112e', '#0a0a0b', '#0a0a0b', '#0a0a0b', '#0a0a0b', '#0a0a0b'];
+      function applyTopColor(i) {
+        const c = slideColors[i] || '#0a0a0b';
+        if (themeMeta) themeMeta.setAttribute('content', c);
+        document.documentElement.style.backgroundColor = c;
+        document.body.style.backgroundColor = c;
+      }
+
+      let activeIndex = 0;
+      let isTransitioning = false;
+
+      if (bgSlides[0]) bgSlides[0].classList.add('active');
+      applyTopColor(0);
+
+      // 3. Navigation Function
+      function goToPage(index) {
+        if (index < 0 || index >= totalPages) return;
+
+        activeIndex = index;
+        applyTopColor(activeIndex);
+        isTransitioning = true;
+
+        pages.forEach((page, i) => {
+          const isActive = i === activeIndex;
+          page.classList.toggle('is-active', isActive);
+          if (isActive) page.scrollTop = 0;
+        });
+
+        bgSlides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === activeIndex);
+        });
+
+        navLinks.forEach((link) => {
+          const navTarget = parseInt(link.getAttribute('data-nav'), 10);
+          link.classList.toggle('is-active', navTarget === activeIndex);
+        });
+        drawerLinks.forEach((link) => {
+          const navTarget = parseInt(link.getAttribute('data-nav'), 10);
+          link.classList.toggle('is-active', navTarget === activeIndex);
+        });
+        dotBtns.forEach((dot) => {
+          const navTarget = parseInt(dot.getAttribute('data-nav'), 10);
+          dot.classList.toggle('is-active', navTarget === activeIndex);
+        });
+
+        const progress = totalPages > 1 ? activeIndex / (totalPages - 1) : 0;
+        document.documentElement.style.setProperty('--scroll', progress);
+
+        setTimeout(() => {
+          isTransitioning = false;
+        }, 450);
+      }
+
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const idx = parseInt(el.getAttribute('data-nav'), 10);
+          if (!isNaN(idx)) goToPage(idx);
+          closeDrawer();
+        });
+      });
+
+      document.querySelector('[data-nav-home]')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        goToPage(0);
+        closeDrawer();
+      });
+
+      // 4. MOBILE DRAWER NAVIGATION
+      const menuBtn = document.getElementById('navMenuBtn');
+      const scrim = document.getElementById('navScrim');
+      const drawer = document.getElementById('navDrawer');
+      const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+
+      function openDrawer(e) {
+        if (e) e.stopPropagation();
+        drawer?.classList.add('is-open');
+        scrim?.classList.add('is-open');
+        menuBtn?.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer(e) {
+        if (e) e.stopPropagation();
+        drawer?.classList.remove('is-open');
+        scrim?.classList.remove('is-open');
+        menuBtn?.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      menuBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (drawer?.classList.contains('is-open')) {
+          closeDrawer(e);
+        } else {
+          openDrawer(e);
+        }
+      });
+
+      drawerCloseBtn?.addEventListener('click', closeDrawer);
+      scrim?.addEventListener('click', closeDrawer);
+
+      // SECTION SHORTCUTS
+      function openPortfolioSection(sectionId) {
+        const target = document.getElementById(sectionId);
+        if (!target) return;
+        closeDrawer();
+        goToPage(4);
+        window.setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 480);
+      }
+
+      document.querySelectorAll('[data-section-target]').forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          openPortfolioSection(link.getAttribute('data-section-target'));
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer?.classList.contains('is-open')) {
+          closeDrawer();
+        }
+      });
+
+      // 5. SMART WHEEL & SWIPE HANDLING
+      let lastScrollTime = 0;
+      const SCROLL_COOLDOWN = 600;
+
+      window.addEventListener('wheel', (e) => {
+        const loader = document.getElementById('loader');
+        if (loader && !loader.classList.contains('hidden')) return;
+        if (drawer?.classList.contains('is-open')) return;
+
+        const now = Date.now();
+        const activePage = pages[activeIndex];
+        if (!activePage) return;
+
+        const hasScrollOverflow = activePage.scrollHeight > activePage.clientHeight + 4;
+
+        if (hasScrollOverflow) {
+          const isAtBottom = activePage.scrollTop + activePage.clientHeight >= activePage.scrollHeight - 6;
+          const isAtTop = activePage.scrollTop <= 6;
+
+          if (e.deltaY > 30 && isAtBottom && (now - lastScrollTime > SCROLL_COOLDOWN)) {
+            if (activeIndex < totalPages - 1) {
+              lastScrollTime = now;
+              goToPage(activeIndex + 1);
+            }
+          } else if (e.deltaY < -30 && isAtTop && (now - lastScrollTime > SCROLL_COOLDOWN)) {
+            if (activeIndex > 0) {
+              lastScrollTime = now;
+              goToPage(activeIndex - 1);
+            }
+          }
+        } else {
+          if (now - lastScrollTime > SCROLL_COOLDOWN) {
+            if (e.deltaY > 30 && activeIndex < totalPages - 1) {
+              lastScrollTime = now;
+              goToPage(activeIndex + 1);
+            } else if (e.deltaY < -30 && activeIndex > 0) {
+              lastScrollTime = now;
+              goToPage(activeIndex - 1);
+            }
+          }
+        }
+      }, { passive: true });
+
+      // Touch Swipe Gesture
+      let touchStartY = 0;
+      let touchStartX = 0;
+      let touchStartTime = 0;
+
+      window.addEventListener('touchstart', (e) => {
+        touchStartY = e.touches[0].clientY;
+        touchStartX = e.touches[0].clientX;
+        touchStartTime = Date.now();
+      }, { passive: true });
+
+      window.addEventListener('touchend', (e) => {
+        const loader = document.getElementById('loader');
+        if (loader && !loader.classList.contains('hidden')) return;
+        if (drawer?.classList.contains('is-open')) return;
+
+        const touchEndY = e.changedTouches[0].clientY;
+        const touchEndX = e.changedTouches[0].clientX;
+        const diffY = touchStartY - touchEndY;
+        const diffX = touchStartX - touchEndX;
+        const timeTaken = Date.now() - touchStartTime;
+
+        if (Math.abs(diffY) > 50 && Math.abs(diffY) > Math.abs(diffX) && timeTaken < 600) {
+          const activePage = pages[activeIndex];
+          const hasScrollOverflow = activePage
+            ? activePage.scrollHeight > activePage.clientHeight + 4
+            : false;
+
+          if (hasScrollOverflow) {
+            const isAtBottom = activePage.scrollTop + activePage.clientHeight >= activePage.scrollHeight - 10;
+            const isAtTop = activePage.scrollTop <= 10;
+
+            if (diffY > 50 && isAtBottom && activeIndex < totalPages - 1) {
+              goToPage(activeIndex + 1);
+            } else if (diffY < -50 && isAtTop && activeIndex > 0) {
+              goToPage(activeIndex - 1);
+            }
+          } else {
+            if (diffY > 50 && activeIndex < totalPages - 1) {
+              goToPage(activeIndex + 1);
+            } else if (diffY < -50 && activeIndex > 0) {
+              goToPage(activeIndex - 1);
+            }
+          }
+        }
+      }, { passive: true });
+
+      // 6. KEYBOARD NAVIGATION
+      window.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+        if (drawer?.classList.contains('is-open')) return;
+
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+          e.preventDefault();
+          goToPage(activeIndex + 1);
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToPage(activeIndex - 1);
+        }
+      });
+
+      // 7. LOADER ANIMATION
+      let loadProgress = 0;
+      const loaderDiv = document.getElementById('loader');
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderPctSpan = document.getElementById('loaderPct');
+      const loaderCaptionSpan = document.getElementById('loaderCaption');
+
+      const loadInterval = setInterval(() => {
+        loadProgress += Math.floor(Math.random() * 10) + 5;
+        if (loadProgress >= 100) {
+          loadProgress = 100;
+          clearInterval(loadInterval);
+          if (loaderBar) loaderBar.style.width = '100%';
+          if (loaderPctSpan) loaderPctSpan.innerText = '100';
+          if (loaderCaptionSpan) loaderCaptionSpan.innerText = 'Welcome!';
+          setTimeout(() => {
+            loaderDiv?.classList.add('hidden');
+          }, 300);
+        } else {
+          if (loaderBar) loaderBar.style.width = loadProgress + '%';
+          if (loaderPctSpan) loaderPctSpan.innerText = loadProgress;
+          if (loaderCaptionSpan) loaderCaptionSpan.innerText = `Loading portfolio assets ${loadProgress}% ...`;
+        }
+      }, 35);
+
+      // 8. PROJECT CATEGORY FILTERS
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const projectCards = Array.from(document.querySelectorAll('#ui-layer .bento-card[data-category]'));
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+
+          const filter = btn.getAttribute('data-filter');
+          projectCards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter || cat === 'all') {
+              card.classList.remove('is-hidden');
+            } else {
+              card.classList.add('is-hidden');
+            }
+          });
+        });
+      });
+
+      // 9. RESUME & PROJECT DETAILS MODALS
+      const resumeModal = document.getElementById('resumeModal');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const resumeTriggers = [
+        document.getElementById('resumeBtn'),
+        document.getElementById('drawerResumeBtn'),
+        document.getElementById('footerResumeBtn')
+      ].filter(Boolean);
+
+      const projectModal = document.getElementById('projectModal');
+      const projectModalClose = document.getElementById('projectModalClose');
+      const projectTitle = document.getElementById('projectTitle');
+      const projectCategory = document.getElementById('projectCategory');
+      const projectDescription = document.getElementById('projectDescription');
+      const projectLinks = document.getElementById('projectLinks');
+
+      function openModal(modal) {
+        if (!modal) return;
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(modal) {
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      resumeTriggers.forEach(btn => btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeDrawer();
+        openModal(resumeModal);
+      }));
+      modalCloseBtn?.addEventListener('click', () => closeModal(resumeModal));
+
+      const projectData = {
+        retail: {
+          category: 'Data Analytics',
+          tagClass: 'tag-data',
+          title: 'Retail Sales Analysis',
+          description: `
+            <p>This project focused on analyzing retail transaction records to uncover seasonal sales patterns, customer behavior, and actionable executive insights.</p>
+            <h4>Key Objectives</h4>
+            <p>Clean and preprocess raw sales data, calculate key revenue metrics, and build an interactive Power BI dashboard for stakeholders.</p>
+            <h4>Tools Used</h4>
+            <p>Excel, SQL, Power BI, Python (Pandas).</p>
+          `,
+          links: `<a href="https://github.com/franklin-builds" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#111;color:#fff;">View Repository →</a>`
+        },
+        savageistore: {
+          category: 'Web Development',
+          tagClass: 'tag-web',
+          title: 'SavageiStore Website',
+          description: `
+            <p>A modern business website developed for a client, designed to showcase the brand's offerings with a clean, responsive layout.</p>
+            <h4>Project Highlights</h4>
+            <p>Focused on creative design, well-structured sections, and intuitive navigation to deliver a smooth browsing experience across all devices.</p>
+            <h4>Technologies</h4>
+            <p>HTML5, CSS3, JavaScript, Responsive Design.</p>
+          `,
+          links: `<a href="https://github.com/franklin-builds" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#111;color:#fff;">View Project →</a>`
+        },
+        shop: {
+          category: 'E-Commerce App',
+          tagClass: 'tag-web',
+          title: 'Online Shop Web App',
+          description: `
+            <p>A responsive shopping application with live product browsing, cart persistence, modular checkout, and inventory records.</p>
+            <h4>Features</h4>
+            <p>Product filtering, cart state management, user authentication, and a mock checkout process.</p>
+            <h4>Technologies</h4>
+            <p>React, Node.js, PHP, MySQL, CSS Flexbox/Grid.</p>
+          `,
+          links: `<a href="https://github.com/franklin-builds" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#111;color:#fff;">View Repository →</a>`
+        },
+        research: {
+          category: 'Statistical Research',
+          tagClass: 'tag-data',
+          title: 'Cultural Food Choices Research',
+          description: `
+            <p>An empirical statistical investigation discovering how regional background and dietary culture shape student nutrition.</p>
+            <h4>Methodology</h4>
+            <p>Collected survey data from 50 respondents and used R/RStudio to perform descriptive statistics, correlation analysis, and data visualization.</p>
+            <h4>Outcome</h4>
+            <p>Produced a research report highlighting key dietary trends among students from different regions.</p>
+          `,
+          links: `<a href="https://github.com/franklin-builds" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#111;color:#fff;">View Repository →</a>`
+        },
+        motion: {
+          category: 'Creative Production',
+          tagClass: 'tag-creative',
+          title: 'Motion Graphics & Visual Effects',
+          description: `
+            <p>High-fidelity motion design, 3D animations, promotional video editing, and dynamic visual brand storytelling.</p>
+            <h4>Deliverables</h4>
+            <p>Created animated logos, promotional videos, and 3D mockups for various conceptual projects.</p>
+            <h4>Tools</h4>
+            <p>Adobe After Effects, Premiere Pro, Blender 3D, Photoshop.</p>
+          `,
+          links: `<a href="https://github.com/franklin-builds" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#111;color:#fff;">View Portfolio →</a>`
+        },
+        labs: {
+          category: 'Innovation',
+          tagClass: '',
+          title: 'Labs & Experiments',
+          description: `
+            <p>Actively prototyping web tools, AI workflows, API integrations, and cloud services.</p>
+            <p>This is a living section of my portfolio where I document my latest technical explorations and side projects.</p>
+          `,
+          links: `<a href="https://github.com/franklin-builds" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#111;color:#fff;">Explore on GitHub →</a>`
+        }
+      };
+
+      document.querySelectorAll('.project-details-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const projectId = btn.getAttribute('data-project');
+          const data = projectData[projectId];
+          if (data) {
+            projectTitle.textContent = data.title;
+            projectCategory.textContent = data.category;
+            projectCategory.className = 'card-category-tag' + (data.tagClass ? ' ' + data.tagClass : '');
+            projectDescription.innerHTML = data.description;
+            projectLinks.innerHTML = data.links;
+            openModal(projectModal);
+          }
+        });
+      });
+
+      projectModalClose?.addEventListener('click', () => closeModal(projectModal));
+
+      // Close modals on backdrop click or Escape
+      [projectModal, resumeModal].forEach(modal => {
+        modal?.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal(modal);
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal(projectModal);
+          closeModal(resumeModal);
+        }
+      });
+
+      // 10. POWER BI VIEWER
+      const pbiViewer = document.getElementById('pbiViewer');
+      const pbiFrame = document.getElementById('pbiFrame');
+      const pbiClose = document.getElementById('pbiClose');
+      const pbiFeedback = document.getElementById('pbiFeedback');
+      const pbiViewerTitle = document.getElementById('pbiViewerTitle');
+
+      document.querySelectorAll('.pbi-view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const url = btn.getAttribute('data-dashboard-url');
+          const card = btn.closest('.pbi-project-card');
+          const title = card.querySelector('h3').textContent;
+
+          if (!url || url.includes('PASTE_DASHBOARD')) {
+            if (pbiViewer) pbiViewer.hidden = false;
+            if (pbiViewerTitle) pbiViewerTitle.textContent = title;
+            if (pbiFrame) pbiFrame.src = '';
+            if (pbiFeedback) {
+              pbiFeedback.textContent = 'Dashboard embed URL is not configured yet. Please add a valid Power BI embed link.';
+              pbiFeedback.style.color = '#ef4444';
+            }
+            pbiViewer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+
+          pbiViewerTitle.textContent = title;
+          pbiFrame.src = url;
+          pbiViewer.hidden = false;
+          pbiFeedback.textContent = 'Loading dashboard...';
+          pbiFeedback.style.color = '#a1a1aa';
+
+          pbiViewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      pbiClose?.addEventListener('click', () => {
+        pbiViewer.hidden = true;
+        pbiFrame.src = '';
+      });
+
+      // 11. GITHUB PUBLIC REPOSITORIES LOADER
+      const githubStatus = document.getElementById('githubStatus');
+      const githubRepos = document.getElementById('githubRepos');
+
+      if (githubStatus && githubRepos) {
+        fetch('https://api.github.com/users/franklin-builds/repos?sort=updated&per_page=6')
+          .then(res => {
+            if (!res.ok) throw new Error('Unable to load repositories');
+            return res.json();
+          })
+          .then(repos => {
+            if (!Array.isArray(repos) || repos.length === 0) {
+              githubStatus.textContent = 'No public repositories found right now.';
+              return;
+            }
+            githubStatus.textContent = '';
+            githubRepos.innerHTML = repos.map(repo => {
+              const name = repo.name || 'Repository';
+              const desc = repo.description || 'Software development and technical coursework repository.';
+              const lang = repo.language || 'Code';
+              const stars = typeof repo.stargazers_count === 'number' ? repo.stargazers_count : 0;
+              return `
+                <a class="repo-card reveal-3d" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">
+                  <strong>${name}</strong>
+                  <p>${desc}</p>
+                  <span class="repo-meta">${lang} · ${stars} stars</span>
+                </a>
+              `;
+            }).join('');
+          })
+          .catch(() => {
+            githubStatus.textContent = 'Visit GitHub directly to browse public repositories.';
+          });
+      }
+
+      // 12. CONTACT FORM HANDLER
+      const sendMsgBtn = document.getElementById('sendMsgBtn');
+      const formFeedback = document.getElementById('formFeedback');
+
+      sendMsgBtn?.addEventListener('click', () => {
+        const name = document.getElementById('contactName')?.value.trim();
+        const email = document.getElementById('contactEmail')?.value.trim();
+        const msg = document.getElementById('contactMsg')?.value.trim();
+
+        if (!name || !email || !msg) {
+          if (formFeedback) {
+            formFeedback.textContent = 'Please complete your name, email, and message.';
+            formFeedback.style.color = '#fca5a5';
+          }
+          return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          if (formFeedback) {
+            formFeedback.textContent = 'Please enter a valid email address.';
+            formFeedback.style.color = '#fca5a5';
+          }
+          return;
+        }
+
+        if (formFeedback) {
+          formFeedback.textContent = 'Opening your email client to send the message...';
+          formFeedback.style.color = '#6ee7b7';
+        }
+
+        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+        window.location.href = `mailto:iamqfranklin@gmail.com?subject=${subject}&body=${body}`;
+      });
+    })();
+  </script>
+</body>
+</html>
